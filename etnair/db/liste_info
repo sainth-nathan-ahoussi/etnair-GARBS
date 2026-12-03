@@ -1,0 +1,22 @@
+Base de données :
+- Utilisateur
+Nom 
+Prénom
+Mail
+Mot de passe
+Numéro de téléphone 
+
+- Habitation
+Nom
+Type logement
+Type de pièce
+Nombre de pièce 
+Liste Images (1 photo par pièce)
+Statut
+Adresse
+Ville
+Pays
+Les dates disponibilités
+Prix par nuit
+Numéro de téléphone 
+
