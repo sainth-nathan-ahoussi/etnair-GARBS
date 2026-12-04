@@ -1,0 +1,50 @@
+Base de données :
+
+- Utilisateur
+Nom 
+Prénom
+Mail
+Mot de passe
+Numéro de téléphone 
+
+- Habitation
+Nom
+Type habitation
+Type de pièce
+Nombre de pièce 
+Liste Images (1 photo par pièce)
+Statut
+Numéro de téléphone 
+
+
+- Annonces :
+Nom-Annonce
+type annonce
+Description
+Les dates disponibilités
+Prix par nuit
+
+
+- Localisation :
+Adresse
+Ville
+Pays
+
+
+- Notation :
+Commentaire
+Note 
+
+
+- Paiement :
+moyen de paiemant
+date_paiement
+heure de paiement
+montant de paiement
+
+
+- Réservation :
+
+
+- Réservation :
+
