@@ -11,8 +11,6 @@ jobs:
           fetch-depth: 0
       - name: Push to GitLab
         run: |
-          # 1. Clean up any previous remote links
-          git remote remove gitlab 2>/dev/null || true
           
           # 2. Add the GitLab remote
           # REPLACE WITH YOUR DETAILS BELOW 
