@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:19-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: etnair_user
+      POSTGRES_PASSWORD: etnair_pass
+      POSTGRES_DB: etnair_db
+    volumes:
+      - ./db/db_data:/var/lib/postgresql/data
+      - ./db/schema:/docker-entrypoint-initdb.d
+    networks:
+      - db-network
+
+  node:
+    build: ./api
+    environment:
+      DB_HOST: db
+      DB_USER: etnair_user
+      DB_PASSWORD: etnair_pass
+      DB_NAME: etnair_db
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    networks:
+      - db-network
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    container_name: pgadmin4_container
+    restart: always
+    ports:
+      - "5050:5050"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: etna@etna.com
+      PGADMIN_DEFAULT_PASSWORD: etna1234
+      PGADMIN_LISTEN_PORT: 5050
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - db-network
+    depends_on:
+      - db
+
+networks:
+  db-network:
+
+volumes:
+  pgadmin-data:
