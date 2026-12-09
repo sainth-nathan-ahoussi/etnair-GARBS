@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: etnair_pass
       POSTGRES_DB: etnair_db
     volumes:
-      - ./db/db_data:/var/lib/postgresql/data
+      - ./db/db_data:/var/lib/postgresql
       - ./db/schema:/docker-entrypoint-initdb.d
     networks:
       - db-network
@@ -28,24 +28,28 @@ services:
       - db-network
 
   pgadmin:
-    image: dpage/pgadmin4:9.19
-    container_name: pgadmin4_container
-    restart: always
-    ports:
-      - "5050:5050"
-    environment:
-      PGADMIN_DEFAULT_EMAIL: etna@etna.com
-      PGADMIN_DEFAULT_PASSWORD: etna1234
-      PGADMIN_LISTEN_PORT: 5050
-    volumes:
-      - pgadmin-data:/var/lib/pgadmin
-    networks:
-      - db-network
-    depends_on:
-      - db
+      image: dpage/pgadmin4:9.19
+      container_name: pgadmin4_container
+      restart: always
+      ports:
+        - "5050:5050"
+      environment:
+        PGADMIN_DEFAULT_EMAIL: etna@etna.com
+        PGADMIN_DEFAULT_PASSWORD: etna1234
+        PGADMIN_LISTEN_PORT: "5050"
+        PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+      volumes:
+        - ./pgadmin-data:/var/lib/pgadmin
+        - ./db/server/servers.json:/pgadmin4/servers.json
+      networks:
+        - db-network
+      depends_on:
+        - db
 
 networks:
   db-network:
+    driver: bridge
 
 volumes:
   pgadmin-data:
+    driver: local
