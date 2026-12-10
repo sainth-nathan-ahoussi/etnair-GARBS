@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><project name="etnair" company="" webLink="http://" view-date="2026-11-26" view-index="0" version="3.4.3402" locale="fr_FR">
+<?xml version="1.0" encoding="UTF-8"?><project name="etnair" company="" webLink="http://" view-date="2026-12-17" view-index="0" version="3.4.3402" locale="fr_FR">
     <description/>
     <view zooming-state="default:2" id="gantt-chart">
         <field id="tpd3" name="Nom" width="198" order="0"/>
@@ -10,7 +10,7 @@
         <option id="filter.overdueTasks" value="false"/>
         <option id="filter.inProgressTodayTasks" value="false"/>
         <option id="divider" value="0.22799479166666667"/>
-        <option id="color.recent"><![CDATA[#0e1570 #0e150b #0e1501 #0e15ce #0e02ce #0eb6ce #e8275a #e82709 #e827ce #e803ce]]></option>
+        <option id="color.recent"><![CDATA[#7cab0e #7cab01 #7cabce #7c11ce #7c01ce #7cb6ce #0cb6ce #01b6ce #c8873a #c88705]]></option>
         <filters>
             <filter title="filter.completedTasks" description="" is-built-in="true" is-enabled="false"/>
             <filter title="filter.dueTodayTasks" description="" is-built-in="true" is-enabled="false"/>
@@ -19,8 +19,8 @@
         </filters>
     </view>
     <view id="resource-table">
-        <field id="0" name="Nom" width="551" order="0"/>
-        <field id="1" name="Rôle par défaut" width="207" order="1"/>
+        <field id="0" name="Nom" width="549" order="0"/>
+        <field id="1" name="Rôle par défaut" width="206" order="1"/>
     </view>
     <!-- -->
     <calendars>
@@ -46,13 +46,19 @@
             <taskproperty id="tpd8" name="coordinator" type="default" valuetype="text"/>
             <taskproperty id="tpd9" name="predecessorsr" type="default" valuetype="text"/>
         </taskproperties>
-        <task id="0" uid="d9243a4f7db6426b84b1232d2b89d400" name="STEP_01" color="#e8275a" meeting="false" start="2026-12-01" duration="5" complete="100" expand="true">
+        <task id="0" uid="d9243a4f7db6426b84b1232d2b89d400" name="STEP_01" color="#e8275a" meeting="false" start="2026-12-01" duration="4" complete="100" expand="true">
             <depend id="1" type="2" difference="0" hardness="Strong"/>
         </task>
-        <task id="1" uid="24d123783995429b8dfb6a64c06e9521" name="STEP_02" color="#30cfe2" meeting="false" start="2026-12-08" duration="6" complete="0" expand="true">
+        <task id="1" uid="24d123783995429b8dfb6a64c06e9521" name="STEP_02" color="#30cfe2" meeting="false" start="2026-12-07" duration="5" complete="0" expand="true">
             <depend id="2" type="2" difference="0" hardness="Strong"/>
         </task>
-        <task id="2" uid="48dbd5300306405aa5a74983c33e2470" name="STEP_03" color="#0e1570" meeting="false" start="2026-12-16" duration="6" complete="0" expand="true"/>
+        <task id="2" uid="48dbd5300306405aa5a74983c33e2470" name="STEP_03" color="#0e1570" meeting="false" start="2026-12-14" duration="15" complete="0" expand="true">
+            <depend id="3" type="2" difference="0" hardness="Strong"/>
+        </task>
+        <task id="3" uid="e223107cfa484384b4be799aa35cddcb" name="STEP_04" color="#c8873a" meeting="false" start="2027-01-04" duration="5" complete="0" expand="true">
+            <depend id="4" type="2" difference="0" hardness="Strong"/>
+        </task>
+        <task id="4" uid="a333eeb5e8de4ee1815f76a61a705a0b" name="STEP_05" color="#7cab0e" meeting="false" start="2027-01-11" duration="5" complete="0" expand="true"/>
     </tasks>
     <resources/>
     <allocations/>
