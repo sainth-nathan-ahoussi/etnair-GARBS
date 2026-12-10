@@ -4,12 +4,36 @@
   "target": "postgres",
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
-    "Post": {
-      "model": "Post",
+    "annonce": {
+      "model": "Annonce",
       "namespace": "public"
     },
-    "User": {
-      "model": "User",
+    "habitation": {
+      "model": "Habitation",
+      "namespace": "public"
+    },
+    "localisation": {
+      "model": "Localisation",
+      "namespace": "public"
+    },
+    "notation": {
+      "model": "Notation",
+      "namespace": "public"
+    },
+    "paiement": {
+      "model": "Paiement",
+      "namespace": "public"
+    },
+    "recoit": {
+      "model": "Recoit",
+      "namespace": "public"
+    },
+    "reservation": {
+      "model": "Reservation",
+      "namespace": "public"
+    },
+    "utilisateur": {
+      "model": "Utilisateur",
       "namespace": "public"
     }
   },
@@ -17,191 +41,1118 @@
     "namespaces": {
       "public": {
         "models": {
-          "Post": {
+          "Annonce": {
             "fields": {
-              "authorId": {
-                "nullable": false,
+              "datesDisponibilites": {
+                "nullable": true,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/date-string@1",
                   "kind": "scalar"
                 }
               },
-              "content": {
+              "descriptionAnnonce": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "createdAt": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
-              },
-              "id": {
+              "idAnnonce": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "title": {
+              "idLocalisation": {
                 "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idUser": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "nomAnnonce": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "noteMoyenne": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3,
+                    "scale": 2
+                  }
+                }
+              },
+              "prixRange": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                }
+              },
+              "typeAnnonce": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "utilitaireAnnonce": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
-              },
-              "updatedAt": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
-                }
               }
             },
             "relations": {
-              "author": {
+              "habitations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idAnnonce"
+                  ],
+                  "targetFields": [
+                    "idAnnonce"
+                  ]
+                },
+                "to": {
+                  "model": "Habitation",
+                  "namespace": "public"
+                }
+              },
+              "localisation": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "authorId"
+                    "idLocalisation"
                   ],
                   "targetFields": [
-                    "id"
+                    "idLocalisation"
                   ]
                 },
                 "to": {
-                  "model": "User",
+                  "model": "Localisation",
+                  "namespace": "public"
+                }
+              },
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Utilisateur",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "authorId": {
-                  "column": "authorId"
+                "datesDisponibilites": {
+                  "column": "dates_disponibilites"
                 },
-                "content": {
-                  "column": "content"
+                "descriptionAnnonce": {
+                  "column": "description_annonce"
                 },
-                "createdAt": {
-                  "column": "createdAt"
+                "idAnnonce": {
+                  "column": "id_annonce"
                 },
-                "id": {
-                  "column": "id"
+                "idLocalisation": {
+                  "column": "id_localisation"
                 },
-                "title": {
-                  "column": "title"
+                "idUser": {
+                  "column": "id_user"
                 },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "nomAnnonce": {
+                  "column": "nom_annonce"
+                },
+                "noteMoyenne": {
+                  "column": "note_moyenne"
+                },
+                "prixRange": {
+                  "column": "prix_range"
+                },
+                "typeAnnonce": {
+                  "column": "type_annonce"
+                },
+                "utilitaireAnnonce": {
+                  "column": "utilitaire_annonce"
                 }
               },
               "namespaceId": "public",
-              "table": "Post"
+              "table": "annonce"
             }
           },
-          "User": {
+          "Habitation": {
             "fields": {
-              "createdAt": {
-                "nullable": false,
+              "calendrierDisponibilites": {
+                "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
                 }
               },
-              "email": {
-                "nullable": false,
+              "description": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "id": {
+              "idAnnonce": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "name": {
+              "idHabitation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idReservation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idUser": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "listeImages": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "updatedAt": {
-                "nullable": false,
+              "listeUtilitaire": {
+                "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "nomHabitation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
                   "kind": "scalar",
                   "typeParams": {
-                    "precision": 3
+                    "length": 50
                   }
                 }
               },
-              "username": {
+              "nombreDePiece": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
+                }
+              },
+              "prixHabitation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                }
+              },
+              "statut": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "typeDePiece": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "typeHabitation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
                 }
               }
             },
             "relations": {
-              "posts": {
-                "cardinality": "1:N",
+              "annonce": {
+                "cardinality": "N:1",
+                "nullable": false,
                 "on": {
                   "localFields": [
-                    "id"
+                    "idAnnonce"
                   ],
                   "targetFields": [
-                    "authorId"
+                    "idAnnonce"
                   ]
                 },
                 "to": {
-                  "model": "Post",
+                  "model": "Annonce",
+                  "namespace": "public"
+                }
+              },
+              "recoits": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idHabitation"
+                  ],
+                  "targetFields": [
+                    "idHabitation"
+                  ]
+                },
+                "to": {
+                  "model": "Recoit",
+                  "namespace": "public"
+                }
+              },
+              "reservation": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "idReservation"
+                  ],
+                  "targetFields": [
+                    "idReservation"
+                  ]
+                },
+                "to": {
+                  "model": "Reservation",
+                  "namespace": "public"
+                }
+              },
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Utilisateur",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
+                "calendrierDisponibilites": {
+                  "column": "calendrier_disponibilites"
                 },
-                "email": {
-                  "column": "email"
+                "description": {
+                  "column": "description"
                 },
-                "id": {
-                  "column": "id"
+                "idAnnonce": {
+                  "column": "id_annonce"
                 },
-                "name": {
-                  "column": "name"
+                "idHabitation": {
+                  "column": "id_habitation"
                 },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "idReservation": {
+                  "column": "id_reservation"
                 },
-                "username": {
-                  "column": "username"
+                "idUser": {
+                  "column": "id_user"
+                },
+                "listeImages": {
+                  "column": "liste_images"
+                },
+                "listeUtilitaire": {
+                  "column": "liste_utilitaire"
+                },
+                "nomHabitation": {
+                  "column": "nom_habitation"
+                },
+                "nombreDePiece": {
+                  "column": "nombre_de_piece"
+                },
+                "prixHabitation": {
+                  "column": "prix_habitation"
+                },
+                "statut": {
+                  "column": "statut"
+                },
+                "typeDePiece": {
+                  "column": "type_de_piece"
+                },
+                "typeHabitation": {
+                  "column": "type_habitation"
                 }
               },
               "namespaceId": "public",
-              "table": "User"
+              "table": "habitation"
+            }
+          },
+          "Localisation": {
+            "fields": {
+              "adresse": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "idLocalisation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "pays": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "ville": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              }
+            },
+            "relations": {
+              "annonces": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idLocalisation"
+                  ],
+                  "targetFields": [
+                    "idLocalisation"
+                  ]
+                },
+                "to": {
+                  "model": "Annonce",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "adresse": {
+                  "column": "adresse"
+                },
+                "idLocalisation": {
+                  "column": "id_localisation"
+                },
+                "pays": {
+                  "column": "pays"
+                },
+                "ville": {
+                  "column": "ville"
+                }
+              },
+              "namespaceId": "public",
+              "table": "localisation"
+            }
+          },
+          "Notation": {
+            "fields": {
+              "commentaire": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "idNotation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idUser": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "notes": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "recoits": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idNotation"
+                  ],
+                  "targetFields": [
+                    "idNotation"
+                  ]
+                },
+                "to": {
+                  "model": "Recoit",
+                  "namespace": "public"
+                }
+              },
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "commentaire": {
+                  "column": "commentaire"
+                },
+                "idNotation": {
+                  "column": "id_notation"
+                },
+                "idUser": {
+                  "column": "id_user"
+                },
+                "notes": {
+                  "column": "notes"
+                }
+              },
+              "namespaceId": "public",
+              "table": "notation"
+            }
+          },
+          "Paiement": {
+            "fields": {
+              "datePaiement": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "heurePaiement": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/time-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "idPaiement": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idReservation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idUser": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "montantPaiement": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                }
+              },
+              "moyenDePaiement": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              }
+            },
+            "relations": {
+              "reservation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idReservation"
+                  ],
+                  "targetFields": [
+                    "idReservation"
+                  ]
+                },
+                "to": {
+                  "model": "Reservation",
+                  "namespace": "public"
+                }
+              },
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "datePaiement": {
+                  "column": "date_paiement"
+                },
+                "heurePaiement": {
+                  "column": "heure_paiement"
+                },
+                "idPaiement": {
+                  "column": "id_paiement"
+                },
+                "idReservation": {
+                  "column": "id_reservation"
+                },
+                "idUser": {
+                  "column": "id_user"
+                },
+                "montantPaiement": {
+                  "column": "montant_paiement"
+                },
+                "moyenDePaiement": {
+                  "column": "moyen_de_paiement"
+                }
+              },
+              "namespaceId": "public",
+              "table": "paiement"
+            }
+          },
+          "Recoit": {
+            "fields": {
+              "idHabitation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idNotation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "habitation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idHabitation"
+                  ],
+                  "targetFields": [
+                    "idHabitation"
+                  ]
+                },
+                "to": {
+                  "model": "Habitation",
+                  "namespace": "public"
+                }
+              },
+              "notation": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idNotation"
+                  ],
+                  "targetFields": [
+                    "idNotation"
+                  ]
+                },
+                "to": {
+                  "model": "Notation",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "idHabitation": {
+                  "column": "id_habitation"
+                },
+                "idNotation": {
+                  "column": "id_notation"
+                }
+              },
+              "namespaceId": "public",
+              "table": "recoit"
+            }
+          },
+          "Reservation": {
+            "fields": {
+              "animaux": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "dateDebut": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "dateFin": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "dateReservation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "enfant": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "heureArriver": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/time-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "heureReservation": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/time-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "idReservation": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "idUser": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "moinsDeuxAns": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "nombreDeNuit": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "nombreDePersonne": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "statutPaiement": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              }
+            },
+            "relations": {
+              "habitations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idReservation"
+                  ],
+                  "targetFields": [
+                    "idReservation"
+                  ]
+                },
+                "to": {
+                  "model": "Habitation",
+                  "namespace": "public"
+                }
+              },
+              "paiements": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idReservation"
+                  ],
+                  "targetFields": [
+                    "idReservation"
+                  ]
+                },
+                "to": {
+                  "model": "Paiement",
+                  "namespace": "public"
+                }
+              },
+              "utilisateur": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Utilisateur",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "animaux": {
+                  "column": "animaux"
+                },
+                "dateDebut": {
+                  "column": "date_debut"
+                },
+                "dateFin": {
+                  "column": "date_fin"
+                },
+                "dateReservation": {
+                  "column": "date_reservation"
+                },
+                "enfant": {
+                  "column": "enfant"
+                },
+                "heureArriver": {
+                  "column": "heure_arriver"
+                },
+                "heureReservation": {
+                  "column": "heure_reservation"
+                },
+                "idReservation": {
+                  "column": "id_reservation"
+                },
+                "idUser": {
+                  "column": "id_user"
+                },
+                "moinsDeuxAns": {
+                  "column": "moins_deux_ans"
+                },
+                "nombreDeNuit": {
+                  "column": "nombre_de_nuit"
+                },
+                "nombreDePersonne": {
+                  "column": "nombre_de_personne"
+                },
+                "statutPaiement": {
+                  "column": "statut_paiement"
+                }
+              },
+              "namespaceId": "public",
+              "table": "reservation"
+            }
+          },
+          "Utilisateur": {
+            "fields": {
+              "idUser": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "mailUtilisateur": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "motDePasse": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "nomUtilisateur": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "numeroDeTelephoneUtilisateur": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 30
+                  }
+                }
+              },
+              "prenom": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "typeUtilisateur": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              }
+            },
+            "relations": {
+              "annonces": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Annonce",
+                  "namespace": "public"
+                }
+              },
+              "habitations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Habitation",
+                  "namespace": "public"
+                }
+              },
+              "notations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Notation",
+                  "namespace": "public"
+                }
+              },
+              "paiements": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Paiement",
+                  "namespace": "public"
+                }
+              },
+              "reservations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "idUser"
+                  ],
+                  "targetFields": [
+                    "idUser"
+                  ]
+                },
+                "to": {
+                  "model": "Reservation",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "idUser": {
+                  "column": "id_user"
+                },
+                "mailUtilisateur": {
+                  "column": "mail_utilisateur"
+                },
+                "motDePasse": {
+                  "column": "mot_de_passe"
+                },
+                "nomUtilisateur": {
+                  "column": "nom_utilisateur"
+                },
+                "numeroDeTelephoneUtilisateur": {
+                  "column": "numero_de_telephone_utilisateur"
+                },
+                "prenom": {
+                  "column": "prenom"
+                },
+                "typeUtilisateur": {
+                  "column": "type_utilisateur"
+                }
+              },
+              "namespaceId": "public",
+              "table": "utilisateur"
             }
           }
         }
@@ -213,31 +1164,25 @@
       "public": {
         "entries": {
           "table": {
-            "Post": {
+            "annonce": {
+              "checks": [
+                {
+                  "expression": "((note_moyenne >= (1)::numeric) AND (note_moyenne <= (5)::numeric))",
+                  "name": "annonce_note_moyenne_check"
+                }
+              ],
               "columns": {
-                "authorId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
+                "dates_disponibilites": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
                 },
-                "content": {
+                "description_annonce": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
                 },
-                "createdAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
-                  "nullable": false,
-                  "typeParams": {
-                    "precision": 3
-                  }
-                },
-                "id": {
+                "id_annonce": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "default": {
@@ -246,78 +1191,267 @@
                   },
                   "nullable": false
                 },
-                "title": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                "id_localisation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": false
                 },
-                "updatedAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false,
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "nom_annonce": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
                   "typeParams": {
-                    "precision": 3
+                    "length": 50
+                  }
+                },
+                "note_moyenne": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3,
+                    "scale": 2
+                  }
+                },
+                "prix_range": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                },
+                "type_annonce": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "utilitaire_annonce": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "annonce_id_localisation_fkey",
+                  "source": {
+                    "columns": [
+                      "id_localisation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "annonce"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_localisation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "localisation"
+                  }
+                },
+                {
+                  "name": "annonce_id_user_fkey",
+                  "source": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "annonce"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_annonce"
+                ],
+                "name": "annonce_pkey"
+              },
+              "uniques": []
+            },
+            "habitation": {
+              "columns": {
+                "calendrier_disponibilites": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id_annonce": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "id_habitation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "id_reservation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "liste_images": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "liste_utilitaire": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "nom_habitation": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "nombre_de_piece": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "prix_habitation": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                },
+                "statut": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "type_de_piece": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "type_habitation": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
                   }
                 }
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "Post_authorId_idx_e47547ed"
-                  },
+                  "name": "habitation_id_annonce_fkey",
                   "source": {
                     "columns": [
-                      "authorId"
+                      "id_annonce"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Post"
+                    "tableName": "habitation"
                   },
                   "target": {
                     "columns": [
-                      "id"
+                      "id_annonce"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "annonce"
+                  }
+                },
+                {
+                  "name": "habitation_id_reservation_fkey",
+                  "source": {
+                    "columns": [
+                      "id_reservation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "habitation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_reservation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "reservation"
+                  }
+                },
+                {
+                  "name": "habitation_id_user_fkey",
+                  "source": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "habitation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
                   }
                 }
               ],
-              "indexes": [
-                {
-                  "columns": [
-                    "authorId"
-                  ],
-                  "name": "Post_authorId_idx_e47547ed",
-                  "prefix": "Post_authorId_idx",
-                  "unique": false
-                }
-              ],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
-                ]
+                  "id_habitation"
+                ],
+                "name": "habitation_pkey"
               },
               "uniques": []
             },
-            "User": {
+            "localisation": {
               "columns": {
-                "createdAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
-                  "nullable": false,
+                "adresse": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
                   "typeParams": {
-                    "precision": 3
+                    "length": 50
                   }
                 },
-                "email": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "id": {
+                "id_localisation": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "default": {
@@ -326,39 +1460,422 @@
                   },
                   "nullable": false
                 },
-                "name": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
-                "updatedAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
-                  "nullable": false,
+                "pays": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
                   "typeParams": {
-                    "precision": 3
+                    "length": 50
                   }
                 },
-                "username": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
+                "ville": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
                 }
               },
               "foreignKeys": [],
               "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
-                ]
+                  "id_localisation"
+                ],
+                "name": "localisation_pkey"
               },
-              "uniques": [
+              "uniques": []
+            },
+            "notation": {
+              "checks": [
                 {
-                  "columns": [
-                    "email"
-                  ]
+                  "expression": "((notes >= 1) AND (notes <= 5))",
+                  "name": "notation_notes_check"
                 }
-              ]
+              ],
+              "columns": {
+                "commentaire": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id_notation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "notes": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "notation_id_user_fkey",
+                  "source": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "notation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_notation"
+                ],
+                "name": "notation_pkey"
+              },
+              "uniques": []
+            },
+            "paiement": {
+              "columns": {
+                "date_paiement": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "heure_paiement": {
+                  "codecId": "pg/time-string@1",
+                  "dataType": "pg/time",
+                  "nullable": true
+                },
+                "id_paiement": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "id_reservation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "montant_paiement": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
+                },
+                "moyen_de_paiement": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "paiement_id_reservation_fkey",
+                  "source": {
+                    "columns": [
+                      "id_reservation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "paiement"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_reservation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "reservation"
+                  }
+                },
+                {
+                  "name": "paiement_id_user_fkey",
+                  "source": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "paiement"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_paiement"
+                ],
+                "name": "paiement_pkey"
+              },
+              "uniques": []
+            },
+            "recoit": {
+              "columns": {
+                "id_habitation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "id_notation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "name": "recoit_id_habitation_fkey",
+                  "source": {
+                    "columns": [
+                      "id_habitation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recoit"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_habitation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "habitation"
+                  }
+                },
+                {
+                  "name": "recoit_id_notation_fkey",
+                  "source": {
+                    "columns": [
+                      "id_notation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "recoit"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_notation"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "notation"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_habitation",
+                  "id_notation"
+                ],
+                "name": "recoit_pkey"
+              },
+              "uniques": []
+            },
+            "reservation": {
+              "columns": {
+                "animaux": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "nullable": true
+                },
+                "date_debut": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "date_fin": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "date_reservation": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": true
+                },
+                "enfant": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "heure_arriver": {
+                  "codecId": "pg/time-string@1",
+                  "dataType": "pg/time",
+                  "nullable": true
+                },
+                "heure_reservation": {
+                  "codecId": "pg/time-string@1",
+                  "dataType": "pg/time",
+                  "nullable": true
+                },
+                "id_reservation": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "moins_deux_ans": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "nombre_de_nuit": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "nombre_de_personne": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "statut_paiement": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "reservation_id_user_fkey",
+                  "source": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "reservation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id_user"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "utilisateur"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_reservation"
+                ],
+                "name": "reservation_pkey"
+              },
+              "uniques": []
+            },
+            "utilisateur": {
+              "columns": {
+                "id_user": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "mail_utilisateur": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "mot_de_passe": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "nom_utilisateur": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "numero_de_telephone_utilisateur": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 30
+                  }
+                },
+                "prenom": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                },
+                "type_utilisateur": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 50
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id_user"
+                ],
+                "name": "utilisateur_pkey"
+              },
+              "uniques": []
             }
           }
         },
@@ -366,84 +1883,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "de0326a8209b6a1a2663b6c532079b8e86f21dae6728979fa9cb63826a867b5e"
-  },
-  "execution": {
-    "executionHash": "0088c17d621b020e0cc8901da283a90c4aafcd616a9f7a4974e3d38b2f989d91",
-    "mutations": {
-      "defaults": [
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "createdAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "User",
-            "field": "createdAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "User",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        }
-      ]
-    }
+    "storageHash": "67cbe37081e7ef313026c9655b774dd86c4d453494d8c6d0f0bb1dc879a3aab0"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

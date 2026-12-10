@@ -1,21 +1,128 @@
 // use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Localisation {
+  idLocalisation Int                                   @id(map: "localisation_pkey") @default(autoincrement()) @map("id_localisation")
+  adresse        String(storage: varchar, length: 50)?
+  ville          String(storage: varchar, length: 50)?
+  pays           String(storage: varchar, length: 50)?
+  annonces       Annonce[]
+
+  @@map("localisation")
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Utilisateur {
+  idUser                       Int                                    @id(map: "utilisateur_pkey") @default(autoincrement()) @map("id_user")
+  nomUtilisateur               String(storage: varchar, length: 50)?  @map("nom_utilisateur")
+  prenom                       String(storage: varchar, length: 50)?
+  mailUtilisateur              String(storage: varchar, length: 50)?  @map("mail_utilisateur")
+  motDePasse                   String(storage: varchar, length: 255)? @map("mot_de_passe")
+  numeroDeTelephoneUtilisateur String(storage: varchar, length: 30)?  @map("numero_de_telephone_utilisateur")
+  typeUtilisateur              String(storage: varchar, length: 50)?  @map("type_utilisateur")
+  annonces                     Annonce[]
+  habitations                  Habitation[]
+  notations                    Notation[]
+  paiements                    Paiement[]
+  reservations                 Reservation[]
+
+  @@map("utilisateur")
+}
+
+model Annonce {
+  idAnnonce           Int                                   @id(map: "annonce_pkey") @default(autoincrement()) @map("id_annonce")
+  nomAnnonce          String(storage: varchar, length: 50)? @map("nom_annonce")
+  typeAnnonce         String(storage: varchar, length: 50)? @map("type_annonce")
+  noteMoyenne         Decimal(precision: 3, scale: 2)?      @map("note_moyenne")
+  descriptionAnnonce  String?                               @map("description_annonce")
+  utilitaireAnnonce   String?                               @map("utilitaire_annonce")
+  prixRange           Decimal(precision: 10, scale: 2)?     @map("prix_range")
+  datesDisponibilites Date?                                 @map("dates_disponibilites")
+  idLocalisation      Int                                   @map("id_localisation")
+  idUser              Int                                   @map("id_user")
+  habitations         Habitation[]
+  localisation        Localisation                          @relation(fields: [idLocalisation], references: [idLocalisation], map: "annonce_id_localisation_fkey", index: false)
+  utilisateur         Utilisateur                           @relation(fields: [idUser], references: [idUser], map: "annonce_id_user_fkey", index: false)
+
+  @@check(expression: sql`((note_moyenne >= (1)::numeric) AND (note_moyenne <= (5)::numeric))`, map: "annonce_note_moyenne_check")
+  @@map("annonce")
+}
+
+model Reservation {
+  idReservation    Int                                   @id(map: "reservation_pkey") @default(autoincrement()) @map("id_reservation")
+  animaux          Boolean?
+  moinsDeuxAns     Int?                                  @map("moins_deux_ans")
+  enfant           Int?
+  dateDebut        Date?                                 @map("date_debut")
+  dateFin          Date?                                 @map("date_fin")
+  nombreDeNuit     Int?                                  @map("nombre_de_nuit")
+  dateReservation  Date?                                 @map("date_reservation")
+  heureReservation Time?                                 @map("heure_reservation")
+  statutPaiement   String(storage: varchar, length: 50)? @map("statut_paiement")
+  heureArriver     Time?                                 @map("heure_arriver")
+  nombreDePersonne Int?                                  @map("nombre_de_personne")
+  idUser           Int                                   @map("id_user")
+  habitations      Habitation[]
+  paiements        Paiement[]
+  utilisateur      Utilisateur                           @relation(fields: [idUser], references: [idUser], map: "reservation_id_user_fkey", index: false)
+
+  @@map("reservation")
+}
+
+model Habitation {
+  idHabitation             Int                                   @id(map: "habitation_pkey") @default(autoincrement()) @map("id_habitation")
+  nomHabitation            String(storage: varchar, length: 50)? @map("nom_habitation")
+  typeHabitation           String(storage: varchar, length: 50)? @map("type_habitation")
+  typeDePiece              String(storage: varchar, length: 50)? @map("type_de_piece")
+  nombreDePiece            Int?                                  @map("nombre_de_piece")
+  listeImages              String?                               @map("liste_images")
+  listeUtilitaire          String?                               @map("liste_utilitaire")
+  statut                   String(storage: varchar, length: 50)?
+  description              String?
+  calendrierDisponibilites Date?                                 @map("calendrier_disponibilites")
+  prixHabitation           Decimal(precision: 10, scale: 2)?     @map("prix_habitation")
+  idAnnonce                Int                                   @map("id_annonce")
+  idReservation            Int?                                  @map("id_reservation")
+  idUser                   Int?                                  @map("id_user")
+  recoits                  Recoit[]
+  annonce                  Annonce                               @relation(fields: [idAnnonce], references: [idAnnonce], map: "habitation_id_annonce_fkey", index: false)
+  reservation              Reservation?                          @relation(fields: [idReservation], references: [idReservation], map: "habitation_id_reservation_fkey", index: false)
+  utilisateur              Utilisateur?                          @relation(fields: [idUser], references: [idUser], map: "habitation_id_user_fkey", index: false)
+
+  @@map("habitation")
+}
+
+model Notation {
+  idNotation  Int         @id(map: "notation_pkey") @default(autoincrement()) @map("id_notation")
+  notes       Int?
+  commentaire String?
+  idUser      Int         @map("id_user")
+  recoits     Recoit[]
+  utilisateur Utilisateur @relation(fields: [idUser], references: [idUser], map: "notation_id_user_fkey", index: false)
+
+  @@check(expression: sql`((notes >= 1) AND (notes <= 5))`, map: "notation_notes_check")
+  @@map("notation")
+}
+
+model Paiement {
+  idPaiement      Int                                   @id(map: "paiement_pkey") @default(autoincrement()) @map("id_paiement")
+  moyenDePaiement String(storage: varchar, length: 50)? @map("moyen_de_paiement")
+  datePaiement    Date?                                 @map("date_paiement")
+  heurePaiement   Time?                                 @map("heure_paiement")
+  montantPaiement Decimal(precision: 10, scale: 2)?     @map("montant_paiement")
+  idReservation   Int                                   @map("id_reservation")
+  idUser          Int                                   @map("id_user")
+  reservation     Reservation                           @relation(fields: [idReservation], references: [idReservation], map: "paiement_id_reservation_fkey", index: false)
+  utilisateur     Utilisateur                           @relation(fields: [idUser], references: [idUser], map: "paiement_id_user_fkey", index: false)
+
+  @@map("paiement")
+}
+
+model Recoit {
+  idHabitation Int        @map("id_habitation")
+  idNotation   Int        @map("id_notation")
+  habitation   Habitation @relation(fields: [idHabitation], references: [idHabitation], map: "recoit_id_habitation_fkey", index: "recoit_pkey")
+  notation     Notation   @relation(fields: [idNotation], references: [idNotation], map: "recoit_id_notation_fkey", index: false)
+
+  @@id([idHabitation, idNotation], map: "recoit_pkey")
+  @@map("recoit")
 }
