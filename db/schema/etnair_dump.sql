@@ -10,7 +10,6 @@
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -42,7 +41,6 @@ CREATE TABLE public.annonce (
 );
 
 
-ALTER TABLE public.annonce OWNER TO postgres;
 
 --
 -- Name: annonce_id_annonce_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -80,7 +78,6 @@ CREATE TABLE public.habitation (
 );
 
 
-ALTER TABLE public.habitation OWNER TO postgres;
 
 --
 -- Name: habitation_id_habitation_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -108,7 +105,6 @@ CREATE TABLE public.localisation (
 );
 
 
-ALTER TABLE public.localisation OWNER TO postgres;
 
 --
 -- Name: localisation_id_localisation_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -137,7 +133,6 @@ CREATE TABLE public.notation (
 );
 
 
-ALTER TABLE public.notation OWNER TO postgres;
 
 --
 -- Name: notation_id_notation_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -168,7 +163,6 @@ CREATE TABLE public.paiement (
 );
 
 
-ALTER TABLE public.paiement OWNER TO postgres;
 
 --
 -- Name: paiement_id_paiement_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -194,7 +188,6 @@ CREATE TABLE public.recoit (
 );
 
 
-ALTER TABLE public.recoit OWNER TO postgres;
 
 --
 -- Name: reservation; Type: TABLE; Schema: public; Owner: postgres
@@ -217,7 +210,6 @@ CREATE TABLE public.reservation (
 );
 
 
-ALTER TABLE public.reservation OWNER TO postgres;
 
 --
 -- Name: reservation_id_reservation_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -248,7 +240,6 @@ CREATE TABLE public.utilisateur (
 );
 
 
-ALTER TABLE public.utilisateur OWNER TO postgres;
 
 --
 -- Name: utilisateur_id_user_seq; Type: SEQUENCE; Schema: public; Owner: postgres

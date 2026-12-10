@@ -4,6 +4,8 @@ metadata:
   name: postgresql
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: postgresql
@@ -20,6 +22,8 @@ spec:
         volumeMounts:
         - name: postgres-storage
           mountPath: /var/lib/postgresql/data
+        - name: init-schema
+          mountPath: /docker-entrypoint-initdb.d
         env:
         - name: POSTGRES_USER
           value: "etnair_user"
@@ -34,3 +38,6 @@ spec:
       - name: postgres-storage
         persistentVolumeClaim:
           claimName: postgres-pvc
+      - name: init-schema
+        configMap:
+          name: postgres-init
