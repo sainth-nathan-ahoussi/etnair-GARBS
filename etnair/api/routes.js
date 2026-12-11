@@ -1,5 +1,7 @@
 const express = require("express");
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const { requireAuth } = require("./auth");
 const { Pool } = require("pg");
 
 const pool = new Pool({
@@ -21,15 +23,11 @@ const serverError = (res, err) => {
 const USER_COLS = `id_user, nom_utilisateur, prenom, mail_utilisateur,
   numero_de_telephone_utilisateur, type_utilisateur`;
 
-// POST /utilisateurs
-router.post("/utilisateurs", async (req, res) => {
+// POST /auth/register
+router.post("/auth/register", async (req, res) => {
   const {
-    nom_utilisateur,
-    prenom,
-    mail_utilisateur,
-    mot_de_passe,
-    numero_de_telephone_utilisateur,
-    type_utilisateur,
+    nom_utilisateur, prenom, mail_utilisateur, mot_de_passe,
+    numero_de_telephone_utilisateur, type_utilisateur,
   } = req.body;
 
   if (!nom_utilisateur || !mail_utilisateur || !mot_de_passe) {
@@ -40,8 +38,19 @@ router.post("/utilisateurs", async (req, res) => {
   if (!/^\S+@\S+\.\S+$/.test(mail_utilisateur)) {
     return res.status(400).json({ error: "mail_utilisateur invalide" });
   }
+  if (mot_de_passe.length < 8) {
+    return res.status(400).json({ error: "mot de passe trop court (8 min.)" });
+  }
 
   try {
+    const exists = await pool.query(
+      "SELECT 1 FROM utilisateur WHERE mail_utilisateur = $1",
+      [mail_utilisateur]
+    );
+    if (exists.rows.length > 0) {
+      return res.status(409).json({ error: "Cet email est déjà utilisé" });
+    }
+
     const hash = await bcrypt.hash(mot_de_passe, 10);
     const { rows } = await pool.query(
       `INSERT INTO utilisateur
@@ -49,20 +58,45 @@ router.post("/utilisateurs", async (req, res) => {
           numero_de_telephone_utilisateur, type_utilisateur)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING ${USER_COLS}`,
-      [
-        nom_utilisateur,
-        prenom ?? null,
-        mail_utilisateur,
-        hash,
-        numero_de_telephone_utilisateur ?? null,
-        type_utilisateur ?? null,
-      ]
+      [nom_utilisateur, prenom ?? null, mail_utilisateur, hash,
+       numero_de_telephone_utilisateur ?? null, type_utilisateur ?? null]
     );
     res.status(201).json(rows[0]);
   } catch (err) {
     if (err.code === "22001") {
       return res.status(400).json({ error: "Une valeur est trop longue" });
     }
+    serverError(res, err);
+  }
+});
+
+// POST /auth/login
+router.post("/auth/login", async (req, res) => {
+  const { mail_utilisateur, mot_de_passe } = req.body;
+  if (!mail_utilisateur || !mot_de_passe) {
+    return res.status(400).json({ error: "mail_utilisateur et mot_de_passe requis" });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `SELECT id_user, mot_de_passe, type_utilisateur
+       FROM utilisateur WHERE mail_utilisateur = $1`,
+      [mail_utilisateur]
+    );
+    const user = rows[0];
+    // Même message si le mail ou le mot de passe est faux
+    const ok = user && (await bcrypt.compare(mot_de_passe, user.mot_de_passe));
+    if (!ok) {
+      return res.status(401).json({ error: "Identifiants invalides" });
+    }
+
+    const token = jwt.sign(
+      { id_user: user.id_user, type_utilisateur: user.type_utilisateur },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
+    );
+    res.json({ token });
+  } catch (err) {
     serverError(res, err);
   }
 });
@@ -80,7 +114,7 @@ router.get("/utilisateurs", async (_req, res) => {
 });
 
 // POST /annonces
-router.post("/annonces", async (req, res) => {
+router.post("/annonces", requireAuth, async (req, res) => {
   const {
     nom_annonce,
     type_annonce,
@@ -89,15 +123,13 @@ router.post("/annonces", async (req, res) => {
     prix_range,
     dates_disponibilites,
     note_moyenne,
-    id_user,
     id_localisation,
     localisation,
   } = req.body;
+  const id_user = req.user.id_user;
 
-  if (!nom_annonce || !isInt(id_user)) {
-    return res
-      .status(400)
-      .json({ error: "nom_annonce et id_user (entier) sont requis" });
+  if (!nom_annonce) {
+    return res.status(400).json({ error: "nom_annonce est requis" });
   }
   if (!isInt(id_localisation) && !localisation) {
     return res.status(400).json({
