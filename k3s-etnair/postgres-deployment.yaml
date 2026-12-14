@@ -26,14 +26,20 @@ spec:
           mountPath: /docker-entrypoint-initdb.d
         env:
         - name: POSTGRES_USER
-          value: "etnair_user"
+          valueFrom:
+            secretKeyRef:
+              name: etnair-secrets
+              key: POSTGRES_USER
         - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: postgres-secret
+              name: etnair-secrets
               key: POSTGRES_PASSWORD
         - name: POSTGRES_DB
-          value: "etnair_db"
+          valueFrom:
+            secretKeyRef:
+              name: etnair-secrets
+              key: POSTGRES_DB
       volumes:
       - name: postgres-storage
         persistentVolumeClaim:

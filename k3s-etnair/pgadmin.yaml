@@ -21,9 +21,15 @@ spec:
         image: dpage/pgadmin4:9.19
         env:
         - name: PGADMIN_DEFAULT_EMAIL
-          value: "etna@etna.com"
+          valueFrom:
+            secretKeyRef:
+              name: etnair-secrets
+              key: PGADMIN_DEFAULT_EMAIL
         - name: PGADMIN_DEFAULT_PASSWORD
-          value: "etna1234"
+          valueFrom:
+            secretKeyRef:
+              name: etnair-secrets
+              key: PGADMIN_DEFAULT_PASSWORD
         - name: PGADMIN_CONFIG_SERVER_MODE
           value: "False"
         ports:
