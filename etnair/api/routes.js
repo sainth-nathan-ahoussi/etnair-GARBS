@@ -509,7 +509,7 @@ router.post(
     body("prix_range")
       .optional()
       .isFloat({ min: 0 })
-      .withMessage("prix_range doit être un nombre positif ou nul"),
+      .withMessage("prix_range doit être un nombre positif"),
 
     body("dates_disponibilites")
       .optional()
@@ -762,7 +762,7 @@ router.put(
     body("prix_range")
       .optional()
       .isFloat({ min: 0 })
-      .withMessage("prix_range doit être un nombre positif ou nul"),
+      .withMessage("prix_range doit être un nombre positif"),
 
     body("dates_disponibilites")
       .optional()
