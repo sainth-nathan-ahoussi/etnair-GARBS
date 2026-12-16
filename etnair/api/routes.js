@@ -4,6 +4,9 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { body, param, validationResult } = require("express-validator");
 const { requireAuth } = require("./auth");
+require("dotenv").config({
+  path: require("path").resolve(__dirname, "../db/.env"),
+});
 
 const pool = new Pool({
   host: process.env.DB_HOST || "localhost",
@@ -213,7 +216,7 @@ router.post(
         user && (await bcrypt.compare(mot_de_passe, user.mot_de_passe));
 
       if (!ok) {
-        return res.status(401).json({ error: "Identifiants invalides" });
+        return res.status(401).json({ error: "Email ou mot de passe incorrect" });
       }
 
       const token = jwt.sign(
