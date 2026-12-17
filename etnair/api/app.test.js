@@ -1,4 +1,6 @@
 process.env.JWT_SECRET = "secret-de-test-uniquement";
+process.env.DATABASE_URL =
+  "postgresql://etnair_user:etnair_pass@localhost:5433/etnair_db";
 
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
@@ -11,6 +13,7 @@ describe("API", () => {
   let userId;
   let token;
 
+  /// Test création d'un Utilisateur
   test("crée un utilisateur", async () => {
     const response = await request(app)
       .post("/auth/register")
@@ -29,6 +32,7 @@ describe("API", () => {
     expect(response.body.password).toBeUndefined();
   });
 
+  /// Test enregistrement d'un mail
   test("refuse un email invalide", async () => {
     const response = await request(app)
       .post("/auth/register")
@@ -41,6 +45,7 @@ describe("API", () => {
     expect(response.statusCode).toBe(400);
   });
 
+  // Test connection d'un utilisateur
   test("connecte l’utilisateur et renvoie un JWT", async () => {
     const response = await request(app)
       .post("/auth/login")
@@ -84,9 +89,14 @@ describe("API", () => {
       .post("/annonces")
       .set("Authorization", `Bearer ${token}`)
       .send({
-        titre: "Annonce de test",
-        description: "Description de test",
+        nom_annonce: "Annonce de test",
+        localisation: {
+          adresse: "1 rue de test",
+          ville: "Paris",
+          pays: "France",
+        },
       });
+
 
     expect(creation.statusCode).toBe(201);
 
@@ -112,9 +122,14 @@ describe("API", () => {
       .post("/annonces")
       .set("Authorization", `Bearer ${expiredToken}`)
       .send({
-        titre: "Annonce expirée",
-        description: "Test",
+        nom_annonce: "Annonce de test",
+        localisation: {
+          adresse: "1 rue de test",
+          ville: "Paris",
+          pays: "France",
+        },
       });
+
 
     expect(response.statusCode).toBe(401);
   });

@@ -8,13 +8,20 @@ require("dotenv").config({
   path: require("path").resolve(__dirname, "../db/.env"),
 });
 
-const pool = new Pool({
-  host: process.env.DB_HOST || "localhost",
-  port: process.env.DB_PORT || 5432,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+console.log({
+  envPath: require("path").resolve(__dirname, "../db/.env"),
+  databaseUrlLoaded: Boolean(process.env.DATABASE_URL),
+  dbHost: process.env.DB_HOST,
+  dbUserLoaded: Boolean(process.env.DB_USER),
+  dbName: process.env.DB_NAME,
+  dbPasswordType: typeof process.env.DB_PASSWORD,
 });
+
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
 
 const router = express.Router();
 
